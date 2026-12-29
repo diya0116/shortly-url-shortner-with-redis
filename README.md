@@ -83,11 +83,11 @@ shortly/
 | `GET` | `/:shortCode` | Redirect to the original URL |
 | `GET` | `/api/health` | Health check endpoint |
 
-## Screenshots
+<!-- ## Screenshots
 
 - _Dashboard Screenshot Placeholder_
 - _Postman Test Screenshot Placeholder_
 
 ## Detailed Guide
 
-For a complete, beginner-friendly walkthrough of the architecture, Redis caching, Postman testing, and interview Q&A, see [PROJECT_EXPLANATION.md](./PROJECT_EXPLANATION.md).
+For a complete, beginner-friendly walkthrough of the architecture, Redis caching, Postman testing, and interview Q&A, see [PROJECT_EXPLANATION.md](./PROJECT_EXPLANATION.md). -->
