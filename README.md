@@ -49,7 +49,7 @@ shortly/
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/diya0116/shortly-url-shortner-with-redis
    cd url_shortner_distributedSys
    ```
 
