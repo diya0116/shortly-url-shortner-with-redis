@@ -1,0 +1,381 @@
+/* ============================================================================
+   SHORTLY — MINIMAL STYLESHEET
+   Design rules: Montserrat font, off-white background, dark charcoal text,
+   single muted blue accent, flat borders, no gradients/shadows/animations.
+   ============================================================================ */
+
+:root {
+  --bg-page: #f7f5f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2efea;
+  --text-primary: #3b2a24;
+  --text-secondary: #674a40;
+  --border-color: #e4ded7;
+  --accent: #50a3a4;
+  --accent-hover: #3f8788;
+  --amber: #fcaf38;
+  --danger: #f95335;
+  --danger-bg: #fff1ee;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 36px;
+}
+
+.brand {
+  /* display: flex; */
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  align-items: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+/* Main Shortener Section */
+.shortener-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 28px;
+  margin-bottom: 36px;
+}
+
+.section-heading {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.url-group {
+  flex: 1;
+}
+
+.expiry-group {
+  width: 140px;
+}
+
+input[type='url'],
+select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+input[type='url']:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  height: 42px;
+  padding: 0 20px;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  white-space: nowrap;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  padding: 6px 14px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-subtle);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  padding: 4px 8px;
+}
+
+.btn-text:hover {
+  text-decoration: underline;
+}
+
+/* Feedback & Result */
+.message-error {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.result-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--amber);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.result-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.result-info a {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.result-info a:hover {
+  text-decoration: underline;
+}
+
+/* History Section */
+.history-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 28px;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.history-header .section-heading {
+  margin-bottom: 0;
+}
+
+.state-message {
+  padding: 24px 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.url-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78125rem;
+  text-align: left;
+}
+
+.url-table th {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.url-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.url-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.original-url-cell {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.original-url-cell a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.original-url-cell a:hover {
+  text-decoration: underline;
+}
+
+.short-url-cell a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.short-url-cell a:hover {
+  text-decoration: underline;
+}
+
+.expired-badge {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn-small {
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.actions-cell .btn-small:first-child {
+  min-width: 62px;
+}
+
+.btn-small:hover {
+  background-color: var(--bg-subtle);
+}
+
+.btn-delete {
+  color: var(--danger);
+}
+
+.btn-delete:hover {
+  background-color: var(--danger-bg);
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 680px) {
+  .container {
+    padding: 24px 14px 48px;
+  }
+
+  .shortener-section,
+  .history-section {
+    padding: 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .expiry-group {
+    width: 100%;
+  }
+
+  .result-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

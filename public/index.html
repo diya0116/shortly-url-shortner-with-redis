@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shortly</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2350A3A4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='19' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <!-- <span class="brand-logo" aria-hidden="true">S</span> -->
+        <h1 class="brand-name">URL SHORTENER</h1>
+      </div>
+    </header>
+
+    <!-- MAIN SECTION: URL SHORTENER FORM -->
+    <main>
+      <section class="shortener-section" aria-labelledby="shortener-heading">
+        <h2 id="shortener-heading" class="section-heading">Shorten your long URL.</h2>
+
+        <form id="shorten-form" class="shorten-form" novalidate>
+          <div class="form-row">
+            <div class="input-group url-group">
+              <label for="url-input" class="visually-hidden">Long URL</label>
+              <input
+                type="url"
+                id="url-input"
+                name="originalUrl"
+                placeholder="https://example.com/very/long/url"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="input-group expiry-group">
+              <label for="expiry-select" class="visually-hidden">Expiration</label>
+              <select id="expiry-select" name="expiry">
+                <option value="never">No expiry</option>
+                <option value="1d">1 day</option>
+                <option value="7d">7 days</option>
+                <option value="30d">30 days</option>
+              </select>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn-primary">
+              Shorten URL
+            </button>
+          </div>
+        </form>
+
+        <!-- Error feedback message -->
+        <p id="form-error" class="message-error hidden" role="alert"></p>
+
+        <!-- Generated short URL result -->
+        <div id="result-box" class="result-box hidden">
+          <div class="result-info">
+            <span class="result-label">Short URL</span>
+            <a id="result-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <button type="button" id="copy-result-btn" class="btn-secondary">Copy</button>
+        </div>
+      </section>
+
+      <!-- URL HISTORY SECTION -->
+      <section class="history-section" aria-labelledby="history-heading">
+        <div class="history-header">
+          <h2 id="history-heading" class="section-heading">URL History</h2>
+          <button type="button" id="refresh-btn" class="btn-text">Refresh</button>
+        </div>
+
+        <!-- Loading, Error, and Empty States -->
+        <div id="history-loading" class="state-message">Loading URLs...</div>
+        <div id="history-error" class="state-message message-error hidden" role="alert"></div>
+        <div id="history-empty" class="state-message hidden">
+          No shortened URLs yet. Create one above to get started.
+        </div>
+
+        <!-- URL History Table -->
+        <div id="table-wrapper" class="table-wrapper hidden">
+          <table class="url-table">
+            <thead>
+              <tr>
+                <th>Original URL</th>
+                <th>Short URL</th>
+                <th>Created Date</th>
+                <th>Expiry</th>
+                <th>Clicks</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="url-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

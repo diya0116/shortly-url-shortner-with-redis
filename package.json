@@ -1,0 +1,28 @@
+{
+  "name": "shortly",
+  "version": "1.0.0",
+  "description": "A clean, beginner-friendly URL Shortener with MongoDB, Redis caching, click analytics, URL expiration, and rate limiting.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "url-shortener",
+    "nodejs",
+    "express",
+    "mongodb",
+    "redis"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "mongoose": "^8.5.0",
+    "redis": "^4.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
