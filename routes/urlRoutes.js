@@ -262,11 +262,20 @@ router.get('/:shortCode', async (req, res) => {
         });
       }
 
-      // Increment click count in MongoDB asynchronously so redirect stays fast
+      // // Increment click count in MongoDB asynchronously so redirect stays fast
+      // if (isDatabaseConnected()) {
+      //   Url.updateOne({ shortCode }, { $inc: { clicks: 1 } }).catch((err) => {
+      //     console.error('Failed to increment click count:', err.message);
+      //   });
+      // }
+
+      // Wait for the click update so it is not lost on serverless platforms
       if (isDatabaseConnected()) {
-        Url.updateOne({ shortCode }, { $inc: { clicks: 1 } }).catch((err) => {
+        try {
+          await Url.updateOne({ shortCode }, { $inc: { clicks: 1 } });
+        } catch (err) {
           console.error('Failed to increment click count:', err.message);
-        });
+        }
       }
 
       return res.redirect(cachedData.originalUrl);
